@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://wiki.postgresql.org/images/a/a4/PostgreSQL_logo.3colors.svg" alt="PostgreSQL Logo" width="200">
+  <img src="./assets/avatar.jpeg" alt="PostgreSQL Logo" width="200">
 </p>
 
 # Ready-to-Use PostgreSQL Docker Infrastructure
