@@ -1,0 +1,23 @@
+# Environment files
+.env
+.env*
+!.env.example
+
+# VSCode editor configuration
+.vscode/
+
+# Local scripts
+automatic_git_status_add_commit_push.sh
+
+# Python virtual environment
+venv/
+
+# Docker-specific configuration files
+docker-compose.yml
+docker-compose.*.yml
+docker-compose-*.yml
+
+# Service-specific configuration files
+postgresql.conf
+postgresql.*.conf
+postgresql-*.conf

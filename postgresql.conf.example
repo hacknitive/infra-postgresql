@@ -1,0 +1,51 @@
+# postgresql.conf.example - Example Configuration File
+#
+# For a full list of directives, see the official PostgreSQL documentation.
+# This file allows for fine-grained tuning of the database server.
+# To use this, copy it to `postgresql.conf` and uncomment/modify the settings.
+# The `docker-compose.yml` is configured to load this file.
+
+# --- Connection and Authentication ---
+#listen_addresses = '*'   # What IP address(es) to listen on; '*' is all. Default is already '*' in Docker.
+#max_connections = 100    # Max number of concurrent connections.
+
+# The port the server listens on.
+# CONFLICT WARNING: If you change this value, you MUST also change the PGPORT variable
+# in your .env file to match, otherwise the healthcheck and other clients will fail.
+# The default is 5432.
+#port = 5432
+
+# --- Memory Configuration ---
+# These settings are highly dependent on the host machine's resources.
+# A good starting point is to set shared_buffers to 25% of system RAM.
+#shared_buffers = 128MB
+#effective_cache_size = 4GB # A guideline for the planner about available cache. Set to ~50-75% of RAM.
+
+# --- Performance Tuning ---
+#maintenance_work_mem = 64MB # Memory for maintenance tasks like VACUUM, CREATE INDEX.
+#work_mem = 4MB              # Memory for individual sort operations and hash tables.
+
+# --- Write Ahead Log (WAL) ---
+#wal_buffers = -1            # Let PostgreSQL determine the size, usually sufficient.
+#min_wal_size = 80MB
+#max_wal_size = 1GB
+
+# --- Logging ---
+# Where to log to: stderr, csvlog, syslog. Default in Docker is stderr.
+log_destination = 'stderr'
+
+# Log all statements. Can be 'none', 'ddl', 'mod', 'all'.
+# This is very verbose and can impact performance. Use for debugging only.
+#log_statement = 'none'
+
+# Log statements that take longer than the specified time (in milliseconds).
+# Setting this to a value like 250ms is great for finding slow queries in production.
+log_min_duration_statement = -1 # -1 disables, 0 logs everything.
+
+# Log connection and disconnection events.
+#log_connections = on
+#log_disconnections = on
+
+# The format for log line prefixes.
+# A good default for debugging:
+#log_line_prefix = '%t [%p]: [%l-1] user=%u,db=%d,app=%a,client=%h '

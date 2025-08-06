@@ -1,0 +1,29 @@
+# To run, first create local config files from the .example templates,
+# then execute: docker compose --env-file .env up -d
+services:
+  postgres:
+    container_name: "${POSTGRES_CONTAINER_NAME}"
+    image: "${POSTGRES_DOCKER_IMAGE_NAME}"
+    env_file:
+      - "${ENV_FILE}"
+    ports:
+      # Maps the external port on the host to the internal port in the container.
+      - "${POSTGRES_EXTERNAL_PORT}:${PGPORT}"
+    restart: ${POSTGRES_CONTAINER_RESTART}
+    volumes:
+      # Mounts the host data directory to the container's data directory for persistence.
+      - "${POSTGRES_DATA_PATH}:${PGDATA_ROOT}"
+      # Mounts a custom config file for advanced tuning.
+      - "${POSTGRES_CONFIG_FILE_PATH}:/etc/postgresql/postgresql.conf:ro"
+      # Mounts host directory for initialization scripts (.sql, .sh).
+      - "${POSTGRES_INIT_SCRIPTS_PATH}:/docker-entrypoint-initdb.d:ro"
+    # The command tells PostgreSQL to start using the specified configuration file.
+    command: postgres -c config_file=/etc/postgresql/postgresql.conf
+    healthcheck:
+      # The command checks if the PostgreSQL server is ready to accept connections.
+      # The `pg_isready` tool automatically uses PGHOST, PGPORT, PGUSER, etc. from
+      # the environment, which are set by `env_file`.
+      test: ${POSTGRES_HEALTHCHECK_TEST}
+      interval: "${POSTGRES_HEALTHCHECK_INTERVAL}"
+      timeout: "${POSTGRES_HEALTHCHECK_TIMEOUT}"
+      retries: ${POSTGRES_HEALTHCHECK_RETRIES}

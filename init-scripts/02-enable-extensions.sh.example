@@ -1,0 +1,33 @@
+#!/bin/bash
+# 02-enable-extensions.sh.example
+#
+# This shell script will be executed on the first run of the container.
+# It uses the `psql` command-line tool to connect to one or more databases
+# and enable extensions. This is useful for tasks that require superuser
+# privileges or logic that is difficult to express in a single SQL file.
+
+# Exit immediately if a command exits with a non-zero status.
+set -e
+
+# The `psql` command will use the environment variables POSTGRES_USER and POSTGRES_DB
+# to connect to the default database created on startup.
+# We use the -v ON_ERROR_STOP=1 flag to ensure that the script will fail if any
+# of the psql commands fail.
+psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-EOSQL
+    -- Enable the pgcrypto extension for the default database
+    CREATE EXTENSION IF NOT EXISTS pgcrypto;
+EOSQL
+
+# Now, let's connect to the application-specific database we created in the previous
+# script and enable an extension there.
+# We assume the database 'app_db' was created by the '01-create-app-database.sql' script.
+psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "app_db" <<-EOSQL
+    -- Enable the uuid-ossp extension for the application database
+    CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+
+    -- You can also grant usage on schemas or perform other setup here
+    -- GRANT USAGE ON SCHEMA public TO app_user;
+    -- GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO app_user;
+EOSQL
+
+echo "Extensions pgcrypto and uuid-ossp enabled successfully."

@@ -1,0 +1,23 @@
+-- 01-create-app-database.sql.example
+--
+-- This script will be executed on the first run of the container.
+-- It will be run against the database specified by the POSTGRES_DB variable.
+-- You should customize the user, password, and database name for your application.
+
+-- Create a new user (role) for our application.
+-- The password 'app_password' should be changed to something strong and
+-- ideally managed via a secrets management system in production.
+CREATE ROLE app_user WITH LOGIN PASSWORD 'app_password';
+
+-- Create a dedicated database for the application.
+CREATE DATABASE app_db;
+
+-- Grant all privileges on the new database to the new user.
+GRANT ALL PRIVILEGES ON DATABASE app_db TO app_user;
+
+-- You could also create the database first and then connect to it to create schemas/tables,
+-- but that is better handled by a separate script or your application's migration tool.
+-- For example:
+-- \c app_db
+-- CREATE SCHEMA my_app_schema;
+-- GRANT ALL ON SCHEMA my_app_schema TO app_user;
