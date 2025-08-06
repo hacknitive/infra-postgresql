@@ -59,7 +59,7 @@ To get started, create your local configuration files from the provided examples
 
 #### 1. Clone the Repository
 ```bash
-git clone https://github.com/your-username/infra-postgres.git
+git clone https://github.com/hacknitive/infra-postgres.git
 cd infra-postgres
 ```
 
